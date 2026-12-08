@@ -145,7 +145,7 @@ class ReportController extends Controller
             fputcsv($out, $header, ';', '"', '');
             foreach ($rows as $row) {
                 // Neutralise spreadsheet formulas (CSV injection).
-                fputcsv($out, array_map(fn ($v) => is_string($v) && preg_match('/^[=+\-@]/', $v) ? "'".$v : $v, array_values($row)), ';', '"', '');
+                fputcsv($out, array_map(fn ($v) => is_string($v) && preg_match('/^[=+\-@\t\r]/', $v) ? "'".$v : $v, array_values($row)), ';', '"', '');
             }
             fclose($out);
         }, $name.'-'.today()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv; charset=utf-8']);
