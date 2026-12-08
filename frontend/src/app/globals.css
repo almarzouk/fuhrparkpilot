@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* One design system for every screen: colours, radii and spacing live here only. */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #ecfeff;
+  --color-brand-100: #cffafe;
+  --color-brand-200: #a5f3fc;
+  --color-brand-500: #0891b2;
+  --color-brand-600: #0e7490; /* 5.4:1 on white, AA for text */
+  --color-brand-700: #155e75;
+  --color-brand-800: #164e63;
+  --color-brand-900: #083344;
+  --color-ink: #111827;
+  --color-muted: #4b5563; /* 7.6:1 on white */
+  --color-line: #e2e5ea;
+  --color-surface: #f6f7f9;
+  --color-danger: #b42318;
+  --color-warning: #a15c07;
+  --color-success: #067647;
+  --radius-card: 0.875rem;
+}
+
+html {
+  color: var(--color-ink);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+/* Visible keyboard focus everywhere (WCAG 2.4.7). */
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 0.5rem;
+  background: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Long-form text (job ads, legal pages). */
+.prose-fp h2 { font-size: 1.125rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
+.prose-fp h3 { font-weight: 600; margin: 1.25rem 0 0.25rem; }
+.prose-fp p { margin: 0.5rem 0; line-height: 1.65; }
+.prose-fp ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
+.prose-fp li { margin: 0.25rem 0; line-height: 1.6; }
+.prose-fp a { color: var(--color-brand-700); text-decoration: underline; }

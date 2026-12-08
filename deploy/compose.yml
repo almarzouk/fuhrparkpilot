@@ -1,0 +1,56 @@
+# Production stack. Runs next to a shared Caddy and MySQL 8.4 on the external docker
+# network `edge` (see docs/betrieb.md). Copy the repository to the server, put a .env
+# next to this file (see deploy/.env.example) and run
+#   docker compose -f deploy/compose.yml up -d --build
+name: fuhrparkpilot
+
+x-api: &api
+  image: fuhrparkpilot-api:latest
+  restart: unless-stopped
+  env_file: .env
+  volumes:
+    - storage:/app/storage/app
+  networks: [edge]
+
+services:
+  api:
+    <<: *api
+    build: ../api
+    container_name: fuhrparkpilot-api
+    mem_limit: 384m
+
+  queue:
+    <<: *api
+    container_name: fuhrparkpilot-queue
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--max-time=3600"]
+    depends_on: [api]
+    mem_limit: 256m
+
+  scheduler:
+    <<: *api
+    container_name: fuhrparkpilot-scheduler
+    command: ["php", "artisan", "schedule:work"]
+    depends_on: [api]
+    mem_limit: 256m
+
+  web:
+    build:
+      context: ../frontend
+      args:
+        NEXT_PUBLIC_DEMO_MODE: ${NEXT_PUBLIC_DEMO_MODE:-false}
+        API_INTERNAL_URL: http://fuhrparkpilot-api:8860
+    image: fuhrparkpilot-web:latest
+    container_name: fuhrparkpilot-web
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: http://fuhrparkpilot-api:8860
+    depends_on: [api]
+    networks: [edge]
+    mem_limit: 384m
+
+volumes:
+  storage:
+
+networks:
+  edge:
+    external: true
