@@ -32,6 +32,7 @@ Route::middleware(['auth:sanctum', 'throttle:240,1'])->group(function () {
     Route::get('me/overview', [MeController::class, 'overview']);
 
     Route::get('dashboard', DashboardController::class)->middleware('role:admin,disponent,controlling');
+    Route::get('dashboard/series', [DashboardController::class, 'series'])->middleware('role:admin,disponent,controlling');
 
     // Signed, short-lived file URLs (private storage)
     Route::get('files/damage-photos/{photo}', [DamageController::class, 'photo'])->middleware('signed:relative')->name('files.damage-photo');

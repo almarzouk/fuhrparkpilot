@@ -1,11 +1,12 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { CheckCircle2, Download, FileText, Plus } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Download, FileText, Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { Car, Plate } from '@/components/car';
 import { Blockers, DueDate, KV, QueryBlock } from '@/components/fleet';
 import { useAction } from '@/components/hooks';
 import {
@@ -19,7 +20,6 @@ import {
   Field,
   Input,
   Modal,
-  PageHeader,
   Select,
   StatusBadge,
   Table,
@@ -58,15 +58,28 @@ export default function VehicleDetail() {
     <QueryBlock query={q} rows={8}>
       {(v) => (
         <>
-          <PageHeader
-            back={{ href: '/app/fahrzeuge', label: t('title') }}
-            title={
-              <span className="flex flex-wrap items-center gap-3">
-                {v.plate} <StatusBadge status={v.status} /> <StatusBadge status={v.usage_type} />
+          <div className="on-asphalt asphalt relative mb-7 overflow-hidden rounded-[1.75rem] p-6 text-white sm:p-8">
+            <div className="relative z-10 max-w-xl">
+              <Link href="/app/fahrzeuge" className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-chalk hover:text-white">
+                <ArrowLeft className="-mt-0.5 size-4" aria-hidden /> {t('title')}
+              </Link>
+              <h1 className="mt-5 text-3xl sm:text-5xl">
+                <Plate>{v.plate}</Plate>
+              </h1>
+              <p className="mt-4 text-xl font-bold">
+                {v.make} {v.model}
+              </p>
+              <p className="mt-1 mb-4 text-chalk">
+                {te(`vehicle_type.${v.vehicle_type}`)} · {te(`fuel_type.${v.fuel_type}` as 'fuel_type.diesel')}
+              </p>
+              <span className="flex flex-wrap gap-2">
+                <StatusBadge status={v.status} /> <StatusBadge status={v.usage_type} />
               </span>
-            }
-            description={`${v.make} ${v.model} · ${te(`vehicle_type.${v.vehicle_type}`)} · ${te(`fuel_type.${v.fuel_type}` as 'fuel_type.diesel')}`}
-          />
+            </div>
+            <div className="absolute inset-y-0 right-0 hidden w-[26rem] place-items-center border-s-4 border-white/70 lg:grid" aria-hidden>
+              <Car type={v.vehicle_type} color={v.status === 'workshop' ? '#ff9a1f' : v.usage_type === 'pool' ? '#2cc0f5' : '#eef2f4'} className="hero-car h-88 w-42" />
+            </div>
+          </div>
           <div className="mb-5 overflow-x-auto">
             <Tabs value={tab} onChange={setTab} items={tabs} label={tc('details')} />
           </div>
@@ -92,7 +105,7 @@ function Overview({ v }: { v: Vehicle }) {
   return (
     <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
       <div className="space-y-6">
-        <Card className="p-5">
+        <Card className="p-6">
           <KV
             items={[
               [t('odometer'), `${fmt.number(v.odometer_km, locale)} km`],
@@ -108,7 +121,7 @@ function Overview({ v }: { v: Vehicle }) {
         {v.leasing && lf && (
           <Card>
             <CardHeader title={t('leasing')} description={`${v.leasing.lessor} · ${v.leasing.contract_no}`} />
-            <div className="space-y-3 p-5 text-sm">
+            <div className="space-y-3 p-6 text-sm">
               <KV
                 items={[
                   [tc('date'), `${fmt.date(v.leasing.start_date, locale)} – ${fmt.date(v.leasing.end_date, locale)}`],
@@ -129,7 +142,7 @@ function Overview({ v }: { v: Vehicle }) {
         )}
       </div>
       <div className="space-y-6">
-        <Card className="p-5">
+        <Card className="p-6">
           {!!v.blockers?.length && <h2 className="mb-2 text-base font-semibold">{t('blocked')}</h2>}
           <Blockers reasons={v.blockers} okText={t('available')} />
         </Card>
@@ -174,7 +187,7 @@ function Assignment({ v, staff }: { v: Vehicle; staff: boolean }) {
           )
         }
       />
-      <div className="p-5">
+      <div className="px-6 pt-2 pb-6">
         <QueryBlock query={list} rows={2}>
           {(rows) =>
             rows.length === 0 ? (
@@ -391,7 +404,7 @@ function Odometer({ v }: { v: Vehicle }) {
           )}
         </QueryBlock>
       </Card>
-      <Card className="h-fit p-5">
+      <Card className="h-fit p-6">
         <h2 className="mb-3 text-base font-semibold">{t('recordKm')}</h2>
         <form
           className="space-y-4"
@@ -438,24 +451,24 @@ function Costs({ id }: { id: number }) {
       {(c) => (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-3">
-            <Card className="p-5">
+            <Card className="p-6">
               <p className="text-sm text-muted">{t('costsTotal', { from: fmt.date(c.from, locale) })}</p>
               <p className="tabular mt-1 text-2xl font-semibold" data-testid="vehicle-cost-total">
                 {fmt.cents(c.total_cents, locale)}
               </p>
             </Card>
-            <Card className="p-5">
+            <Card className="p-6">
               <p className="text-sm text-muted">km</p>
               <p className="tabular mt-1 text-2xl font-semibold">{fmt.number(c.km, locale)}</p>
             </Card>
-            <Card className="p-5">
+            <Card className="p-6">
               <p className="text-sm text-muted">ct/km</p>
               <p className="tabular mt-1 text-2xl font-semibold">{c.cents_per_km == null ? '–' : fmt.decimal(c.cents_per_km, locale)}</p>
             </Card>
           </div>
           <Card>
             <CardHeader title={t('tabs.costs')} />
-            <div className="flex flex-wrap gap-2 border-b border-line px-5 py-3">
+            <div className="flex flex-wrap gap-2 border-b border-line px-6 py-3.5">
               {Object.entries(c.by_category).map(([k, v]) => (
                 <Badge key={k} tone="brand">
                   {tcat(k as 'fuel')}: {fmt.cents(v, locale)}
@@ -509,7 +522,7 @@ function Damages({ id }: { id: number }) {
           ) : (
             <ul className="divide-y divide-line">
               {p.data.map((d) => (
-                <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
+                <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 px-6 py-3.5 text-sm">
                   <span>
                     <Link href={`/app/schaeden/${d.id}`} className="font-medium text-brand-700 hover:underline">
                       {fmt.date(d.occurred_at, locale)} · {d.description.slice(0, 80)}
@@ -570,7 +583,7 @@ function TyresDocs({ id }: { id: number }) {
             ) : (
               <ul className="divide-y divide-line">
                 {rows.map((r) => (
-                  <li key={r.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
+                  <li key={r.id} className="flex items-center justify-between gap-3 px-6 py-3.5 text-sm">
                     <span>
                       <span className="font-medium capitalize">{r.season}</span> · {r.size}
                       <span className="block text-xs text-muted">
@@ -601,7 +614,7 @@ function TyresDocs({ id }: { id: number }) {
               ) : (
                 <ul className="divide-y divide-line">
                   {rows.map((d) => (
-                    <li key={d.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
+                    <li key={d.id} className="flex items-center justify-between gap-3 px-6 py-3.5 text-sm">
                       <span className="flex items-center gap-2">
                         <FileText className="size-4 text-muted" aria-hidden />
                         <span>
@@ -624,7 +637,7 @@ function TyresDocs({ id }: { id: number }) {
           </QueryBlock>
           {can.staff(role) && (
             <form
-              className="grid gap-3 border-t border-line p-5 sm:grid-cols-2"
+              className="grid gap-3 border-t border-line p-6 sm:grid-cols-2"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (file) up.mutate();

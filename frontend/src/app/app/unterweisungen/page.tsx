@@ -49,7 +49,7 @@ export default function InstructionsPage() {
                 const pct = i.drivers ? Math.round(((i.confirmations ?? 0) / i.drivers) * 100) : 0;
                 return (
                   <li key={i.id}>
-                    <Card className="h-full p-5">
+                    <Card className="h-full p-6">
                       <div className="flex items-start justify-between gap-3">
                         <Link href={`/app/unterweisungen/${i.id}`} className="font-semibold text-brand-700 hover:underline">
                           {i.title}

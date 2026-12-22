@@ -168,7 +168,7 @@ export interface Damage {
 
 export interface Inspection {
   id: number;
-  vehicle?: { id: number; plate: string; name: string; odometer_km: number };
+  vehicle?: { id: number; plate: string; name: string; vehicle_type: string; odometer_km: number };
   template?: { id: number; name: string; items: { id: number; category: string; label: string }[] | null };
   inspector?: Ref | null;
   scheduled_on: string;

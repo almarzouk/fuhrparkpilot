@@ -5,6 +5,7 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { Suspense } from 'react';
+import { Car, Plate } from '@/components/car';
 import { DueDate, ListCard, SearchBox } from '@/components/fleet';
 import { LinkButton, PageHeader, Select, StatusBadge, Td, Th } from '@/components/ui';
 import { api } from '@/lib/api';
@@ -13,6 +14,9 @@ import { useLocations } from '@/lib/lookups';
 import { can, useMe } from '@/lib/session';
 import type { Page, Vehicle } from '@/lib/types';
 import { useParamsState } from '@/lib/use-params-state';
+
+/** Same colours as the car park on the overview. */
+const CAR_COLOR: Record<string, string> = { pool: '#2cc0f5', assigned: '#d5dbdf', workshop: '#ff9a1f', decommissioned: '#8d99a5' };
 
 function VehicleList() {
   const t = useTranslations('vehicles');
@@ -84,8 +88,9 @@ function VehicleList() {
         row={(v) => (
           <tr key={v.id} className="hover:bg-surface">
             <Td>
-              <Link href={`/app/fahrzeuge/${v.id}`} className="font-semibold whitespace-nowrap text-brand-700 hover:underline">
-                {v.plate}
+              <Link href={`/app/fahrzeuge/${v.id}`} className="group flex items-center gap-4">
+                <Car type={v.vehicle_type} color={CAR_COLOR[v.status === 'active' ? v.usage_type : v.status] ?? CAR_COLOR.assigned} className="mx-3 -my-3 h-13 w-6.5 rotate-90 transition-transform group-hover:translate-x-1.5" />
+                <Plate className="text-base group-hover:shadow-[inset_0_0_0_2px_var(--color-brand-600)]">{v.plate}</Plate>
               </Link>
             </Td>
             <Td>

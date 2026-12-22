@@ -56,11 +56,11 @@ export default function InstructionDetail() {
               <Card className="h-fit">
                 <CardHeader title={t('missing')} description={t('progress', { done: i.confirmed_count ?? 0, total: (i.confirmed_count ?? 0) + i.missing.length })} />
                 {i.missing.length === 0 ? (
-                  <p className="p-5 text-sm text-success">{t('allConfirmed')}</p>
+                  <p className="p-6 text-sm text-success">{t('allConfirmed')}</p>
                 ) : (
                   <ul className="max-h-[28rem] divide-y divide-line overflow-y-auto">
                     {i.missing.map((d) => (
-                      <li key={d.id} className="flex justify-between px-5 py-2 text-sm">
+                      <li key={d.id} className="flex justify-between px-6 py-2 text-sm">
                         {d.name} <span className="text-muted">{d.personnel_no}</span>
                       </li>
                     ))}

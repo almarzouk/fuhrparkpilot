@@ -11,7 +11,7 @@ class InspectionResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'vehicle' => $this->whenLoaded('vehicle', fn () => ['id' => $this->vehicle->id, 'plate' => $this->vehicle->plate, 'name' => $this->vehicle->make.' '.$this->vehicle->model, 'odometer_km' => $this->vehicle->odometer_km]),
+            'vehicle' => $this->whenLoaded('vehicle', fn () => ['id' => $this->vehicle->id, 'plate' => $this->vehicle->plate, 'name' => $this->vehicle->make.' '.$this->vehicle->model, 'vehicle_type' => $this->vehicle->vehicle_type, 'odometer_km' => $this->vehicle->odometer_km]),
             'template' => $this->whenLoaded('template', fn () => [
                 'id' => $this->template->id,
                 'name' => $this->template->name,

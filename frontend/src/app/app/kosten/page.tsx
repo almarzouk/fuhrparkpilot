@@ -127,9 +127,9 @@ function Imports() {
       <QueryBlock query={q} rows={2}>
         {(rows) => (
           <ul className="divide-y divide-line">
-            {rows.length === 0 && <li className="px-5 py-3 text-sm text-muted">–</li>}
+            {rows.length === 0 && <li className="px-6 py-3.5 text-sm text-muted">–</li>}
             {rows.slice(0, 8).map((i) => (
-              <li key={i.id} className="flex flex-wrap justify-between gap-2 px-5 py-3 text-sm">
+              <li key={i.id} className="flex flex-wrap justify-between gap-2 px-6 py-3.5 text-sm">
                 <span>
                   <span className="font-medium">{i.filename}</span>
                   <span className="block text-xs text-muted">

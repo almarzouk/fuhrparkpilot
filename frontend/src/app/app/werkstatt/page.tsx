@@ -45,7 +45,7 @@ function Orders() {
                 <ul className="divide-y divide-line">
                   {page.data.map((o) => (
                     <li key={o.id}>
-                      <div className="flex flex-wrap items-center gap-2 px-5 pt-4 text-sm">
+                      <div className="flex flex-wrap items-center gap-2 px-6 pt-4 text-sm">
                         <Link href={`/app/fahrzeuge/${o.vehicle?.id}`} className="font-semibold text-brand-700 hover:underline">
                           {o.vehicle?.plate}
                         </Link>

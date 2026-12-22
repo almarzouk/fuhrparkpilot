@@ -22,15 +22,15 @@ export { clsx as cx };
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700 shadow-sm",
-  secondary: "bg-white text-ink border border-line hover:bg-surface shadow-sm",
+  primary: "bg-brand-600 text-white hover:bg-brand-700",
+  secondary: "bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1px_var(--color-ink)]",
   ghost: "text-ink hover:bg-brand-50",
-  danger: "bg-danger text-white hover:bg-red-800 shadow-sm",
+  danger: "bg-danger text-white hover:bg-red-800",
 };
 const sizes = {
-  sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
-  lg: "h-12 px-6 text-base",
+  sm: "h-9 px-3.5 text-sm",
+  md: "h-11 px-5 text-[0.9375rem]",
+  lg: "h-13 px-7 text-base",
 };
 
 export function Button({
@@ -52,7 +52,7 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={clsx(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+        "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-[background-color,box-shadow,scale] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60",
         variants[variant],
         sizes[size],
         className,
@@ -77,7 +77,7 @@ export function LinkButton({
     <Link
       {...rest}
       className={clsx(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors",
+        "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-[background-color,box-shadow,scale] active:scale-[0.98]",
         variants[variant],
         sizes[size],
         className,
@@ -91,7 +91,7 @@ export function Card({ className, ...rest }: ComponentProps<"div">) {
     <div
       {...rest}
       className={clsx(
-        "rounded-card border border-line bg-white shadow-[0_1px_2px_rgb(15_31_46/0.04)]",
+        "overflow-clip rounded-card bg-white",
         className,
       )}
     />
@@ -108,9 +108,9 @@ export function CardHeader({
   description?: ReactNode;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
+    <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-3">
       <div>
-        <h2 className="text-base font-semibold">{title}</h2>
+        <h2 className="text-lg font-bold tracking-tight">{title}</h2>
         {description && (
           <p className="mt-0.5 text-sm text-muted">{description}</p>
         )}
@@ -132,7 +132,7 @@ export function PageHeader({
   back?: { href: string; label: string };
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
         {back && (
           <Link
@@ -142,9 +142,9 @@ export function PageHeader({
             ← {back.label}
           </Link>
         )}
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="flex flex-wrap items-center gap-x-3 gap-y-2 text-3xl leading-tight font-extrabold tracking-tight md:text-4xl">{title}</h1>
         {description && (
-          <p className="mt-1 max-w-2xl text-sm text-muted [&_a]:underline [&_a]:underline-offset-2">
+          <p className="mt-1.5 max-w-2xl text-base text-muted [&_a]:underline [&_a]:underline-offset-2">
             {description}
           </p>
         )}
@@ -155,7 +155,7 @@ export function PageHeader({
 }
 
 const control =
-  "w-full rounded-lg border border-line bg-white px-3 text-sm text-ink placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 aria-[invalid=true]:border-danger";
+  "w-full rounded-xl border border-[#c3cad0] bg-white px-3.5 text-base text-ink placeholder:text-slate-500 hover:border-[#8b959e] focus:border-brand-500 focus:outline-none focus:ring-3 focus:ring-brand-200 aria-[invalid=true]:border-danger sm:text-[0.9375rem]";
 
 export function Field({
   label,
@@ -184,7 +184,7 @@ export function Field({
       .join(" ") || undefined;
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold">
         {label}
         {required && (
           <span className="text-danger" aria-hidden>
@@ -214,10 +214,10 @@ export function Field({
 }
 
 export function Input({ className, ...rest }: ComponentProps<"input">) {
-  return <input {...rest} className={clsx(control, "h-10", className)} />;
+  return <input {...rest} className={clsx(control, "h-11", className)} />;
 }
 export function Select({ className, ...rest }: ComponentProps<"select">) {
-  return <select {...rest} className={clsx(control, "h-10 pr-8", className)} />;
+  return <select {...rest} className={clsx(control, "h-11 pr-8", className?.includes("w-auto") && "max-w-full !w-auto", className)} />;
 }
 export function Textarea({ className, ...rest }: ComponentProps<"textarea">) {
   return (
@@ -251,7 +251,7 @@ export function Checkbox({
 }
 
 const tones = {
-  gray: "bg-slate-100 text-slate-700",
+  gray: "bg-[#e9edef] text-[#3f4850]",
   brand: "bg-brand-50 text-brand-800",
   blue: "bg-blue-50 text-blue-800",
   green: "bg-green-50 text-green-800",
@@ -272,7 +272,7 @@ export function Badge({
   return (
     <span
       className={clsx(
-        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1 rounded-md px-2 pt-1 pb-0.5 text-[0.8125rem] leading-tight font-semibold tracking-normal whitespace-nowrap",
         tones[tone],
         className,
       )}
@@ -308,7 +308,7 @@ export function LoadingState({ rows = 4 }: { rows?: number }) {
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={i}
-          className="h-10 animate-pulse rounded-lg bg-slate-100"
+          className="h-12 animate-pulse rounded-xl bg-[#e3e7e9]"
           style={{ opacity: 1 - i * 0.15 }}
         />
       ))}
@@ -327,8 +327,8 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
-      <Inbox className="mb-3 size-9 text-slate-300" aria-hidden />
-      <p className="font-medium">{title}</p>
+      <Inbox className="mb-3 size-9 text-[#b8c1c8]" aria-hidden />
+      <p className="text-lg font-bold">{title}</p>
       {description && (
         <p className="mt-1 max-w-sm text-sm text-muted">{description}</p>
       )}
@@ -395,15 +395,15 @@ export function Alert({
   title?: ReactNode;
 }) {
   const cls = {
-    info: "border-blue-200 bg-blue-50 text-blue-900",
-    warning: "border-amber-200 bg-amber-50 text-amber-900",
-    danger: "border-red-200 bg-red-50 text-red-900",
-    success: "border-green-200 bg-green-50 text-green-900",
+    info: "bg-brand-50 text-brand-900",
+    warning: "bg-amber-100 text-amber-950",
+    danger: "bg-red-100 text-red-950",
+    success: "bg-green-100 text-green-950",
   }[tone];
   return (
     <div
       role={tone === "danger" ? "alert" : "status"}
-      className={clsx("rounded-lg border px-4 py-3 text-sm", cls)}
+      className={clsx("rounded-2xl px-5 py-4 text-[0.9375rem]", cls)}
     >
       {title && <p className="mb-0.5 font-semibold">{title}</p>}
       {children}
@@ -443,29 +443,29 @@ export function Modal({
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       className={clsx(
-        "m-auto w-[calc(100%-2rem)] rounded-card bg-white p-0 shadow-2xl backdrop:bg-slate-900/40",
+        "m-auto w-[calc(100%-2rem)] rounded-3xl bg-white p-0 shadow-2xl backdrop:bg-asphalt/55",
         wide ? "max-w-3xl" : "max-w-lg",
       )}
     >
       {open && (
         <div>
-          <div className="flex items-center justify-between border-b border-line px-5 py-4">
-            <h2 id={titleId} className="text-lg font-semibold">
+          <div className="flex items-center justify-between px-6 pt-6 pb-3">
+            <h2 id={titleId} className="text-xl font-extrabold tracking-tight">
               {title}
             </h2>
             <button
               onClick={onClose}
-              className="rounded-md p-1 text-muted hover:bg-surface"
+              className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-surface hover:text-ink"
               aria-label={t("close")}
             >
               <X className="size-5" aria-hidden />
             </button>
           </div>
-          <div className="max-h-[70vh] overflow-y-auto px-5 py-4">
+          <div className="max-h-[70vh] overflow-y-auto px-6 pt-1 pb-6">
             {children}
           </div>
           {footer && (
-            <div className="flex justify-end gap-2 border-t border-line bg-surface px-5 py-3">
+            <div className="flex justify-end gap-2 border-t border-line px-6 py-4">
               {footer}
             </div>
           )}
@@ -550,8 +550,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={x.id}
             role={x.tone === "error" ? "alert" : "status"}
             className={clsx(
-              "pointer-events-auto rounded-lg px-4 py-3 text-sm text-white shadow-lg",
-              x.tone === "error" ? "bg-danger" : "bg-ink",
+              "rise pointer-events-auto rounded-2xl px-5 py-4 text-[0.9375rem] font-medium text-white shadow-xl",
+              x.tone === "error" ? "bg-danger" : "bg-asphalt",
             )}
           >
             {x.text}
@@ -578,7 +578,7 @@ export function Table({
       role={caption ? "region" : undefined}
       aria-label={caption}
     >
-      <table className="w-full text-left text-sm">
+      <table className="w-full text-left text-[0.9375rem] [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-brand-50/60 [&_tbody_tr:last-child_td]:border-0">
         {caption && <caption className="sr-only">{caption}</caption>}
         {children}
       </table>
@@ -590,7 +590,7 @@ export const Th = ({ className, ...rest }: ComponentProps<"th">) => (
     scope="col"
     {...rest}
     className={clsx(
-      "border-b border-line bg-surface px-4 py-2.5 text-xs font-semibold tracking-wide text-muted uppercase",
+      "border-b border-line px-6 py-3 text-sm font-semibold whitespace-nowrap text-muted",
       className,
     )}
   />
@@ -598,7 +598,7 @@ export const Th = ({ className, ...rest }: ComponentProps<"th">) => (
 export const Td = ({ className, ...rest }: ComponentProps<"td">) => (
   <td
     {...rest}
-    className={clsx("border-b border-line px-4 py-3 align-middle", className)}
+    className={clsx("border-b border-[#edf0f1] px-6 py-3.5 align-middle", className)}
   />
 );
 
@@ -618,7 +618,7 @@ export function Pagination({
   return (
     <nav
       aria-label={t("pagination")}
-      className="flex items-center justify-between gap-4 px-4 py-3 text-sm text-muted"
+      className="flex items-center justify-between gap-4 border-t border-line px-6 py-4 text-sm text-muted"
     >
       <span>{t("pageOf", { page, pages, total })}</span>
       <div className="flex gap-2">
@@ -658,7 +658,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className="inline-flex rounded-lg border border-line bg-white p-0.5"
+      className="inline-flex max-w-full overflow-x-auto rounded-full bg-white p-1"
     >
       {items.map((it) => (
         <button
@@ -667,9 +667,9 @@ export function Tabs<T extends string>({
           aria-selected={value === it.value}
           onClick={() => onChange(it.value)}
           className={clsx(
-            "rounded-md px-3 py-1.5 text-sm font-medium",
+            "rounded-full px-4 py-2 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors",
             value === it.value
-              ? "bg-brand-600 text-white"
+              ? "bg-asphalt text-white"
               : "text-muted hover:text-ink",
           )}
         >
@@ -692,11 +692,11 @@ export function Stat({
   tone?: "danger" | "success";
 }) {
   return (
-    <Card className="p-5">
-      <p className="text-sm text-muted">{label}</p>
+    <Card className="p-6">
+      <p className="text-sm font-medium text-muted">{label}</p>
       <p
         className={clsx(
-          "tabular mt-1 text-3xl font-semibold tracking-tight",
+          "mt-1.5 text-3xl font-extrabold tracking-tight",
           tone === "danger" && "text-danger",
           tone === "success" && "text-success",
         )}

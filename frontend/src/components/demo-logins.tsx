@@ -1,7 +1,7 @@
 'use client';
 
 import { useQueryClient } from '@tanstack/react-query';
-import { LogIn } from 'lucide-react';
+import { KeyRound, LoaderCircle } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -9,10 +9,14 @@ import { api, ensureCsrf } from '@/lib/api';
 import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '@/lib/demo';
 import { homeFor } from '@/lib/session';
 import type { Me } from '@/lib/types';
-import { Button, useProblemMessage, useToast } from './ui';
+import { useProblemMessage, useToast } from './ui';
 
-export function DemoLogins({ compact }: { compact?: boolean }) {
+const MAIN = DEMO_ACCOUNTS[0].company;
+
+/** One click per role, made for dark ground. */
+export function DemoLogins() {
   const t = useTranslations('roles');
+  const th = useTranslations('roleHints');
   const router = useRouter();
   const qc = useQueryClient();
   const toast = useToast();
@@ -33,16 +37,22 @@ export function DemoLogins({ compact }: { compact?: boolean }) {
   }
 
   return (
-    <ul className={compact ? 'grid gap-2' : 'grid gap-2 sm:grid-cols-2 lg:grid-cols-3'}>
+    <ul className="grid gap-2 sm:grid-cols-2">
       {DEMO_ACCOUNTS.map((a) => (
         <li key={a.email}>
-          <Button variant="secondary" className="h-auto w-full justify-between py-2.5 text-left" onClick={() => go(a.email)} loading={busy === a.email} disabled={!!busy}>
-            <span>
-              <span className="block font-semibold">{t(a.role)}</span>
-              <span className="block text-xs font-normal text-muted">{a.company}</span>
+          <button
+            type="button"
+            onClick={() => go(a.email)}
+            disabled={!!busy}
+            aria-busy={busy === a.email}
+            className="group flex h-full w-full items-center justify-between gap-3 rounded-2xl bg-white/10 px-4 pt-3 pb-2.5 text-start text-white transition-colors enabled:hover:bg-white enabled:hover:text-asphalt disabled:opacity-60"
+          >
+            <span className="leading-snug">
+              <span className="block font-bold">{t(a.role)}</span>
+              <span className="block text-sm text-chalk group-enabled:group-hover:text-muted">{a.company === MAIN ? th(a.role) : a.company}</span>
             </span>
-            <LogIn className="size-4 text-brand-600" aria-hidden />
-          </Button>
+            {busy === a.email ? <LoaderCircle className="size-5 shrink-0 animate-spin" aria-hidden /> : <KeyRound className="size-5 shrink-0 text-brand-400 transition-transform group-enabled:group-hover:rotate-45 group-enabled:group-hover:text-brand-600" aria-hidden />}
+          </button>
         </li>
       ))}
     </ul>

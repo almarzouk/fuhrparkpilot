@@ -28,6 +28,7 @@ class MeController extends Controller
                 'id' => $assignment->vehicle->id,
                 'plate' => $assignment->vehicle->plate,
                 'name' => $assignment->vehicle->make.' '.$assignment->vehicle->model,
+                'vehicle_type' => $assignment->vehicle->vehicle_type,
                 'odometer_km' => $assignment->vehicle->odometer_km,
                 'assignment_status' => $assignment->status,
                 'deadlines' => $assignment->vehicle->deadlines->where('status', 'open')->sortBy('due_on')->take(4)

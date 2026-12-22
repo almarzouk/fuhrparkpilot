@@ -4,7 +4,8 @@
   },
   "chrome": {
     "skipToContent": "Skip to content",
-    "demoBanner": "Demo environment, no real data · All people, vehicles and plates are fictitious. The data is reset every night.",
+    "demoBanner": "Demo environment, no real data",
+    "demoBannerMore": "All people, vehicles and plates are fictitious. The data is reset every night.",
     "switchLanguage": "Switch language",
     "imprint": "Legal notice",
     "privacy": "Privacy",
@@ -83,6 +84,13 @@
     "fahrer": "Driver",
     "pruefer": "Inspector/workshop",
     "controlling": "Controlling"
+  },
+  "roleHints": {
+    "admin": "The whole picture, with costs",
+    "disponent": "Vehicles, deadlines, bookings",
+    "fahrer": "Own trips and proofs",
+    "pruefer": "Safety inspections and workshop",
+    "controlling": "Costs without personal data"
   },
   "status": {
     "active": "Active",
@@ -168,6 +176,10 @@
       "fuel": "Refuelling",
       "inspection": "Inspection",
       "correction": "Correction"
+    },
+    "usage": {
+      "assigned": "Company car",
+      "pool": "Pool vehicle"
     }
   },
   "nav": {
@@ -206,37 +218,101 @@
   },
   "home": {
     "eyebrow": "Fleet management for mid-sized companies",
-    "title": "Fleet owner duties under control – from licence to UVV",
-    "lead": "FuhrparkPilot brings vehicles, drivers, the legally required driving licence check, deadlines, pool bookings, damages and costs into one system. No valid check, no handover – with proof.",
+    "title": "No keys without a valid licence",
+    "lead": "FuhrparkPilot connects vehicles, drivers, checks, deadlines, bookings, damages and costs. Without a valid check nobody gets a vehicle, and there is proof of it.",
     "features": {
-      "checks": [
-        "Licence checks",
-        "Configurable interval, proof without copying the licence, reminders, blocking and escalation."
-      ],
       "deadlines": [
         "Deadlines & UVV",
         "MOT, UVV, service, tyres and lease end with calendar, iCal export and inspection report as PDF."
       ],
-      "pool": [
-        "Pool booking",
-        "Double bookings technically impossible, handover protocol with mileage and fuel level."
-      ],
       "damages": [
         "Damage management",
         "Report with photos, clear status flow, repair order and cost booking."
-      ],
-      "costs": [
-        "Costs & TCO",
-        "Fuel card import, cost per kilometre, lease forecast for excess mileage."
       ],
       "privacy": [
         "Privacy built in",
         "Need-to-know roles, controlling sees no licence data, automatic retention periods."
       ]
     },
-    "demoTitle": "Try the demo",
-    "demoLead": "Sign in with a role. All demo accounts are read-only; the password is {password}.",
-    "tech": "Laravel 13 · Next.js 16 · MySQL 8.4 · Playwright"
+    "demoTitle": "One click and you are in",
+    "demoLead": "Every role sees its own part of the fleet. Look at anything, change nothing.",
+    "tech": "Laravel 13 · Next.js 16 · MySQL 8.4 · Playwright",
+    "demoPassword": "Demo password: {password}",
+    "lot": {
+      "label": "Example: vehicles in the yard and what the system knows about them",
+      "ok": "All deadlines in order",
+      "pool": "Reserved from 2 pm",
+      "hu": "MOT overdue by 3 days",
+      "uvv": "Safety inspection passed",
+      "arriving": "Just returned",
+      "class": "Class C1 licence only",
+      "tyres": "Winter tyres on Monday",
+      "charging": "Charging, 82 %",
+      "damage": "Scratch on the door reported",
+      "free": "Free until tomorrow",
+      "leasing": "Lease ends in 60 days",
+      "workshop": "Workshop tomorrow"
+    },
+    "gate": {
+      "title": "Check first, then drive",
+      "text": "Before every handover the system checks driver and vehicle together. Choose both and see whether the barrier opens.",
+      "driver": "Who wants to drive?",
+      "vehicle": "Which vehicle?",
+      "drivers": {
+        "mara": "Class B, check valid",
+        "timo": "Class B, check overdue by 12 days",
+        "ilse": "Classes B and C1, check valid"
+      },
+      "vehicles": {
+        "golf": [
+          "Compact car",
+          "Class B, all inspections valid"
+        ],
+        "truck": [
+          "7.49 t lorry",
+          "Class C1, all inspections valid"
+        ],
+        "van": [
+          "Van",
+          "Class B, safety inspection overdue"
+        ]
+      },
+      "check": [
+        "Licence check valid",
+        "Licence check overdue"
+      ],
+      "class": [
+        "Licence class fits",
+        "Licence class not sufficient"
+      ],
+      "uvv": [
+        "Vehicle is inspected",
+        "Safety inspection overdue"
+      ],
+      "open": "Handover cleared. Safe trip!",
+      "closed": "No handover, the barrier stays down."
+    },
+    "pool": {
+      "title": "Which car is free?",
+      "text": "Move the departure. Vehicles that are taken drop out at once, nothing is ever booked twice.",
+      "result": "{from} to {to}: {n, plural, =0 {no vehicle free} one {# vehicle free} other {# vehicles free}}",
+      "duration": "Length of the trip",
+      "hours": "{n} hours",
+      "start": "Departure"
+    },
+    "costs": {
+      "title": "What every kilometre costs",
+      "text": "Leasing, workshop, fuel, insurance and tyres add up on one vehicle. Here is one year with three examples.",
+      "pick": "Choose a vehicle",
+      "perKm": "per kilometre at {km} km a year",
+      "split": "Costs by type",
+      "chart": "Costs per month",
+      "cars": {
+        "e": "Electric car in town",
+        "diesel": "Diesel on the road",
+        "van": "Van on site"
+      }
+    }
   },
   "login": {
     "title": "Sign in",
@@ -246,28 +322,99 @@
     "submit": "Sign in",
     "emailInvalid": "Please enter a valid email address.",
     "passwordRequired": "Please enter your password.",
-    "demoTitle": "Demo access",
-    "demoText": "One click signs you in with the role. Password for all: {password}",
-    "demoNote": "Demo accounts can look at everything but cannot change anything."
+    "demoTitle": "Demo with one click",
+    "demoText": "The password for all is {password}.",
+    "demoNote": "You can look at everything but change nothing."
   },
   "dashboard": {
     "title": "Overview",
-    "lead": "State of fleet owner duties and the fleet today.",
-    "vehicles": "Vehicles in fleet",
-    "poolHint": "{pool} in the pool, {workshop} in the workshop",
+    "lead": "The whole fleet at a glance: deadlines, checks and costs.",
     "drivers": "Active drivers",
     "checksOverdue": "Checks overdue",
     "checksHint": "{due} due in the next 14 days, {escalated} escalated",
     "deadlinesOverdue": "Deadlines overdue",
     "deadlinesHint": "{n} in the next 30 days",
     "damagesOpen": "Open damages",
-    "exchange": "Licence exchange due soon",
-    "exchangeHint": "Licences with exchange deadline within 12 months",
     "costsMonth": "Costs this month",
-    "upcoming": "Next deadlines",
-    "costsChart": "Costs over the last 12 months",
-    "inspections": "Scheduled UVV inspections",
-    "bookingsToday": "Pool bookings today"
+    "refresh": "Refresh now",
+    "justNow": "Updated just now",
+    "secondsAgo": "Updated {n} seconds ago",
+    "minutesAgo": "Updated {n} minutes ago",
+    "range": "Cost period",
+    "months": "{n} months",
+    "allPlaces": "All sites",
+    "inspectionsHint": "{n} safety inspections scheduled",
+    "asTable": "As table",
+    "asChart": "As chart",
+    "month": "Month",
+    "total": "Total",
+    "lot": {
+      "title": "{n} vehicles in the yard",
+      "lead": "Every bay is one vehicle. Select it to see deadlines, costs and driver.",
+      "paintBy": "Colour vehicles by",
+      "by": {
+        "due": "Deadlines",
+        "use": "Use",
+        "fuel": "Drive",
+        "cost": "Costs"
+      },
+      "legend": "Legend and filter",
+      "overdue": "Overdue",
+      "week": "Within 7 days",
+      "month": "Within 30 days",
+      "later": "Later",
+      "pool": "Pool",
+      "assigned": "Company car",
+      "workshop": "In the workshop",
+      "under": "below {v}",
+      "over": "from {v}",
+      "perYear": "{v} in 12 months",
+      "count": "{n, plural, one {# vehicle} other {# vehicles}}",
+      "leadDue": "Coloured by the next deadline. Insurance policies expire together and only count here once they are overdue.",
+      "noPlace": "Without a site"
+    },
+    "sheet": {
+      "open": "Open vehicle file",
+      "deadlines": "Open deadlines",
+      "noDeadlines": "No open deadlines.",
+      "costs": "Costs of the last 12 months",
+      "perKm": "{v} per km"
+    },
+    "groups": {
+      "leasing": "Leasing",
+      "repair": "Repair and maintenance",
+      "fuel": "Fuel and charging",
+      "insurance": "Insurance and tax",
+      "tyres": "Tyres",
+      "other": "Other"
+    },
+    "costsTitle": "Costs",
+    "costsNote": "Select a month for its bookings, drag for a period.",
+    "vsYear": "{v} on the year before",
+    "resetSpan": "Reset period",
+    "costsSplit": "Costs by type",
+    "bookings": "{n} bookings, {v} in total",
+    "allBookings": "All bookings of the month",
+    "largestFirst": "Largest amounts first",
+    "topTitle": "Most expensive vehicles",
+    "topNote": "Costs of the last 12 months",
+    "deadlinesTitle": "Deadlines of the next 12 weeks",
+    "deadlinesNote": "Select a week to see the vehicles.",
+    "weekHead": "Week",
+    "week": "{from} to {to}",
+    "late": "Before",
+    "dueCount": "{n, plural, one {# deadline} other {# deadlines}}",
+    "allDeadlines": "Open the deadline list",
+    "ready": "Drivers with a valid check",
+    "readyNote": "{ok} of {all} drivers may drive.",
+    "todo": {
+      "title": "What is due",
+      "checks": "Checks within 14 days",
+      "exchange": "Licence exchange due soon",
+      "inspections": "Scheduled safety inspections",
+      "damages": "Open damages",
+      "bookings": "Pool bookings today"
+    }
   },
   "vehicles": {
     "title": "Vehicles",
@@ -438,7 +585,10 @@
       "scheduled": "Scheduled",
       "done": "Performed"
     },
-    "completed": "Inspection saved"
+    "completed": "Inspection saved",
+    "nextJobs": "{n, plural, one {# inspection scheduled} other {# inspections scheduled}}",
+    "late": "{n, plural, one {# day overdue} other {# days overdue}}",
+    "inDays": "{n, plural, =0 {today} one {tomorrow} other {in # days}}"
   },
   "instructions": {
     "title": "Driver instructions",
@@ -622,7 +772,10 @@
     "noBookings": "No upcoming bookings.",
     "instructions": "Open instructions",
     "reportDamage": "Report damage",
-    "bookCar": "Book a pool vehicle"
+    "bookCar": "Book a pool vehicle",
+    "may": "You are cleared to drive",
+    "mayNot": "Blocked for now",
+    "deadlines": "Dates for my vehicle"
   },
   "profile": {
     "title": "Profile",

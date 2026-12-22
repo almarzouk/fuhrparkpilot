@@ -56,7 +56,7 @@ export default function DamageDetail() {
           />
           <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
             <div className="space-y-6">
-              <Card className="p-5">
+              <Card className="p-6">
                 <p className="mb-4 text-sm whitespace-pre-line">{d.description}</p>
                 <KV
                   items={[
@@ -71,7 +71,7 @@ export default function DamageDetail() {
                 />
               </Card>
               {d.photos && d.photos.length > 0 && (
-                <Card className="p-5">
+                <Card className="p-6">
                   <h2 className="mb-3 text-base font-semibold">{t('photos')}</h2>
                   <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {d.photos.map((p, i) => (
@@ -99,7 +99,7 @@ export default function DamageDetail() {
             </div>
             <div className="space-y-6">
               {staff && d.allowed_transitions.length > 0 && (
-                <Card className="p-5">
+                <Card className="p-6">
                   <h2 className="mb-3 text-base font-semibold">{t('moveTo')}</h2>
                   <Field label={tc('note')} className="mb-3">
                     {(p) => <Input {...p} value={note} onChange={(e) => setNote(e.target.value)} maxLength={255} />}
@@ -116,7 +116,7 @@ export default function DamageDetail() {
               {d.events && (
                 <Card>
                   <CardHeader title={t('history')} />
-                  <div className="p-5">
+                  <div className="px-6 pt-2 pb-6">
                     <Timeline
                       events={d.events.map((e, i) => ({
                         key: i,

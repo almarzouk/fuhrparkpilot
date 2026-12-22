@@ -78,7 +78,7 @@ export default function DriverDetail() {
               <div className="space-y-6">
                 <Card>
                   <CardHeader title={t('licence')} />
-                  <div className="p-5">
+                  <div className="px-6 pt-2 pb-6">
                     {d.licence ? (
                       <>
                         <KV
@@ -152,7 +152,7 @@ export default function DriverDetail() {
               </div>
               <div className="space-y-6">
                 {d.blockers && (
-                  <Card className="p-5">
+                  <Card className="p-6">
                     {d.blockers.length > 0 && <h2 className="mb-2 text-base font-semibold">{t('blockers')}</h2>}
                     <Blockers reasons={d.blockers} okText={t('clear')} />
                     {d.check?.next_due_on && (
@@ -165,9 +165,9 @@ export default function DriverDetail() {
                 <Card>
                   <CardHeader title={t('assignments')} />
                   <ul className="divide-y divide-line">
-                    {(d.assignments ?? []).length === 0 && <li className="px-5 py-3 text-sm text-muted">–</li>}
+                    {(d.assignments ?? []).length === 0 && <li className="px-6 py-3.5 text-sm text-muted">–</li>}
                     {d.assignments?.map((a) => (
-                      <li key={a.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
+                      <li key={a.id} className="flex items-center justify-between gap-3 px-6 py-3.5 text-sm">
                         <span>
                           <Link href={`/app/fahrzeuge/${a.vehicle.id}`} className="font-medium text-brand-700 hover:underline">
                             {a.vehicle.plate}

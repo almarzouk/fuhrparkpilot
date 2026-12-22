@@ -39,7 +39,7 @@ function Outbox() {
                   {page.data.map((m) => (
                     <li key={m.id}>
                       <button
-                        className={cx('flex w-full flex-wrap items-baseline justify-between gap-2 px-5 py-3 text-left text-sm hover:bg-surface', open === m.id && 'bg-surface')}
+                        className={cx('flex w-full flex-wrap items-baseline justify-between gap-2 px-6 py-3.5 text-left text-sm hover:bg-surface', open === m.id && 'bg-surface')}
                         onClick={() => setOpen(open === m.id ? null : m.id)}
                         aria-expanded={open === m.id}
                       >
@@ -51,7 +51,7 @@ function Outbox() {
                         </span>
                         <span className="text-xs text-muted">{fmt.dateTime(m.created_at, locale)}</span>
                       </button>
-                      {open === m.id && <pre className="px-5 pb-4 font-sans text-sm whitespace-pre-wrap">{m.body}</pre>}
+                      {open === m.id && <pre className="px-6 pb-4 font-sans text-sm whitespace-pre-wrap">{m.body}</pre>}
                     </li>
                   ))}
                 </ul>

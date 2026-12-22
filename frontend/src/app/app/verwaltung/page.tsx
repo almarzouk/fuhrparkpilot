@@ -172,7 +172,7 @@ function Locations() {
           {(rows) => (
             <ul className="divide-y divide-line">
               {rows.map((l) => (
-                <li key={l.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
+                <li key={l.id} className="flex items-center justify-between gap-3 px-6 py-3.5 text-sm">
                   <span>
                     <span className="font-medium">{l.name}</span>
                     <span className="block text-xs text-muted">
@@ -190,7 +190,7 @@ function Locations() {
           )}
         </QueryBlock>
       </Card>
-      <Card className="h-fit p-5">
+      <Card className="h-fit p-6">
         <h2 className="mb-3 text-base font-semibold">{t('newLocation')}</h2>
         <form
           className="space-y-3"
@@ -249,7 +249,7 @@ function SettingsForm({ initial }: { initial: SettingsData }) {
   );
   return (
     <form
-      className="grid gap-4 p-5 sm:grid-cols-2"
+      className="grid gap-4 p-6 sm:grid-cols-2"
       onSubmit={(e) => {
         e.preventDefault();
         save.mutate();

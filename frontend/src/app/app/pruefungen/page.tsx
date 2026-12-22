@@ -5,11 +5,12 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { Suspense, useState } from 'react';
+import { Car, Plate } from '@/components/car';
 import { ListCard } from '@/components/fleet';
 import { useAction } from '@/components/hooks';
 import { Button, Field, Input, Modal, PageHeader, Select, StatusBadge, Tabs, Td, Th } from '@/components/ui';
 import { api } from '@/lib/api';
-import { fmt, today } from '@/lib/format';
+import { daysUntil, fmt, today } from '@/lib/format';
 import { useVehicleOptions } from '@/lib/lookups';
 import { can, useMe } from '@/lib/session';
 import type { Inspection, Page } from '@/lib/types';
@@ -40,6 +41,7 @@ function InspectionList() {
           )
         }
       />
+      <NextInspections />
       <div className="mb-4">
         <Tabs
           value={status}
@@ -83,6 +85,38 @@ function InspectionList() {
       />
       {staff && <ScheduleModal open={open} onClose={() => setOpen(false)} />}
     </>
+  );
+}
+
+/** The next jobs as a row of bays, the most urgent one first. */
+function NextInspections() {
+  const t = useTranslations('inspections');
+  const locale = useLocale();
+  const q = useQuery({ queryKey: ['inspections', 'next'], queryFn: () => api<Page<Inspection>>('/inspections', { query: { status: 'scheduled', per_page: 10 } }) });
+  if (!q.data?.data.length) return null;
+  return (
+    <section className="on-asphalt asphalt mb-7 overflow-hidden rounded-[1.75rem] text-white" aria-labelledby="next-inspections">
+      <h2 id="next-inspections" className="px-6 pt-6 text-xl font-extrabold tracking-tight sm:px-8">
+        {t('nextJobs', { n: q.data.meta.total })}
+      </h2>
+      <ul className="flex overflow-x-auto px-6 pt-5 pb-6 sm:px-8">
+        {q.data.data.map((i, n) => {
+          const days = daysUntil(i.scheduled_on);
+          return (
+            <li key={i.id} className="w-40 shrink-0 border-s-4 border-white/70 last:border-e-4">
+              <Link href={`/app/pruefungen/${i.id}`} className="group grid justify-items-center gap-3 px-2 pt-2 pb-1 text-center">
+                <Car type={i.vehicle?.vehicle_type} color={days < 0 ? '#ff4a3a' : days <= 7 ? '#ff9a1f' : '#eef2f4'} className="rise h-44 w-21 transition-transform group-hover:-translate-y-2" style={{ '--i': n } as React.CSSProperties} />
+                <Plate className="text-[0.9375rem]">{i.vehicle?.plate ?? '–'}</Plate>
+                <span className="leading-snug">
+                  <b className="block">{fmt.date(i.scheduled_on, locale)}</b>
+                  <span className="text-sm text-chalk">{days < 0 ? t('late', { n: -days }) : t('inDays', { n: days })}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 

@@ -66,7 +66,7 @@ export default function BookingDetail() {
           />
           <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
             <div className="space-y-6">
-              <Card className="p-5">
+              <Card className="p-6">
                 <KV
                   items={[
                     [tc('driver'), b.driver?.name],
@@ -81,7 +81,7 @@ export default function BookingDetail() {
               {b.status === 'confirmed' && <Handover booking={b} kind="pickup" />}
               {b.status === 'picked_up' && <Handover booking={b} kind="return" />}
               {b.protocols?.map((p) => (
-                <Card key={p.type} className="p-5">
+                <Card key={p.type} className="p-6">
                   <h2 className="mb-3 text-base font-semibold">
                     {t('protocol')}: {p.type === 'pickup' ? t('pickup') : t('return')}
                   </h2>
@@ -101,7 +101,7 @@ export default function BookingDetail() {
             {b.events && b.events.length > 0 && (
               <Card className="h-fit">
                 <CardHeader title={tc('details')} />
-                <div className="p-5">
+                <div className="px-6 pt-2 pb-6">
                   <Timeline events={b.events.map((e, i) => ({ key: i, label: ts.has(e.type as 'requested') ? ts(e.type as 'requested') : e.type, at: e.at, actor: e.actor }))} />
                 </div>
               </Card>
@@ -129,7 +129,7 @@ function Handover({ booking, kind }: { booking: Booking; kind: 'pickup' | 'retur
     <Card>
       <CardHeader title={kind === 'pickup' ? t('pickup') : t('return')} description={t('protocol')} />
       <form
-        className="grid gap-4 p-5 sm:grid-cols-2"
+        className="grid gap-4 p-6 sm:grid-cols-2"
         onSubmit={(e) => {
           e.preventDefault();
           save.mutate();

@@ -2,10 +2,10 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { DateTime } from 'luxon';
-import { CarFront } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { Car, Plate } from '@/components/car';
 import { Blockers, QueryBlock } from '@/components/fleet';
 import { useAction } from '@/components/hooks';
 import { Badge, Button, Card, EmptyState, Field, Input, Modal, PageHeader, Select } from '@/components/ui';
@@ -100,22 +100,25 @@ export default function PoolPage() {
               <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-label={t('title')}>
                 {rows.map((v) => (
                   <li key={v.id}>
-                    <Card className="flex h-full flex-col p-5" data-testid={`pool-${v.plate}`}>
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <p className="font-semibold">{v.plate}</p>
-                          <p className="text-sm text-muted">{v.name}</p>
-                        </div>
-                        <CarFront className="size-6 text-brand-600" aria-hidden />
+                    <Card className="flex h-full flex-col p-6 pt-0" data-testid={`pool-${v.plate}`}>
+                      <div className="asphalt -mx-6 mb-5 flex h-28 items-center gap-6 overflow-hidden px-6">
+                        <Car type={v.vehicle_type} color={v.available ? '#2cc0f5' : '#66727e'} className="mx-9 h-38 w-18 shrink-0 rotate-90" />
+                        <span className="h-full border-s-4 border-white/70" />
                       </div>
-                      <p className="mt-2 text-xs text-muted">
+                      <div>
+                        <p className="text-xl">
+                          <Plate>{v.plate}</Plate>
+                        </p>
+                        <p className="mt-2 font-bold">{v.name}</p>
+                      </div>
+                      <p className="mt-1 text-sm text-muted">
                         {te(`vehicle_type.${v.vehicle_type}` as 'vehicle_type.pkw')} · {te(`fuel_type.${v.fuel_type}` as 'fuel_type.diesel')} · {tc('location')}: {v.location ?? '–'} ·{' '}
                         {v.required_licence_class}
                       </p>
                       <div className="mt-3 flex-1 space-y-2">
                         {v.blockers.length > 0 && <Blockers reasons={v.blockers} />}
                         {v.bookings.map((b) => (
-                          <p key={b.id} className="text-xs">
+                          <p key={b.id} className="text-sm">
                             <Badge tone="amber">{t('busy')}</Badge> {fmt.dateTime(b.starts_at, locale)} – {fmt.time(b.ends_at)}
                             {b.driver ? ` · ${b.driver}` : ''}
                           </p>

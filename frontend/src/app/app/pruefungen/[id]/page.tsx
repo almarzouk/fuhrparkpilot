@@ -48,7 +48,7 @@ export default function InspectionDetail() {
             me.data?.role === 'pruefer' || me.data?.role === 'admin' ? (
               <PerformForm inspection={i} />
             ) : (
-              <Card className="p-5">
+              <Card className="p-6">
                 <p className="text-sm text-muted">{t('perform')}: {i.inspector?.name}</p>
               </Card>
             )
@@ -58,7 +58,7 @@ export default function InspectionDetail() {
                 <CardHeader title={t('findings')} />
                 <ul className="divide-y divide-line">
                   {i.findings?.map((f, k) => (
-                    <li key={k} className="flex items-start justify-between gap-3 px-5 py-2.5 text-sm">
+                    <li key={k} className="flex items-start justify-between gap-3 px-6 py-2.5 text-sm">
                       <span>
                         {f.label}
                         {f.note && <span className="block text-xs text-muted">{f.note}</span>}
@@ -70,7 +70,7 @@ export default function InspectionDetail() {
                   ))}
                 </ul>
               </Card>
-              <Card className="h-fit p-5">
+              <Card className="h-fit p-6">
                 <KV
                   items={[
                     [tc('date'), fmt.dateTime(i.performed_at, locale)],
@@ -127,7 +127,7 @@ function PerformForm({ inspection }: { inspection: Inspection }) {
             {items
               .filter((x) => x.category === g)
               .map((x) => (
-                <li key={x.id} className="grid gap-2 px-5 py-3 sm:grid-cols-[1fr_auto] sm:items-center">
+                <li key={x.id} className="grid gap-2 px-6 py-3.5 sm:grid-cols-[1fr_auto] sm:items-center">
                   <fieldset>
                     <legend className="text-sm font-medium">{x.label}</legend>
                     {results[x.id].result !== 'ok' && (
@@ -166,7 +166,7 @@ function PerformForm({ inspection }: { inspection: Inspection }) {
           </ul>
         </Card>
       ))}
-      <Card className="grid gap-4 p-5 sm:grid-cols-2">
+      <Card className="grid gap-4 p-6 sm:grid-cols-2">
         <Field label="km">{(p) => <Input {...p} type="number" min={0} value={km} onChange={(e) => setKm(e.target.value)} />}</Field>
         <Field label={tc('note')} className="sm:col-span-2">
           {(p) => <Textarea {...p} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={2000} />}

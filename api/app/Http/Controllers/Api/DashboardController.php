@@ -57,4 +57,33 @@ class DashboardController extends Controller
 
         return response()->json(['data' => $data]);
     }
+
+    /**
+     * Grouped figures for the charts: costs of the last 24 months and open deadlines of the next
+     * twelve weeks (overdue ones included), each per location so the page can filter without asking again.
+     */
+    public function series(): JsonResponse
+    {
+        $today = today();
+        $costs = CostEntry::query()->join('vehicles', 'vehicles.id', '=', 'cost_entries.vehicle_id')
+            ->selectRaw("DATE_FORMAT(cost_entries.booked_on, '%Y-%m') as month, cost_entries.category, vehicles.location_id, SUM(cost_entries.amount_cents) as cents")
+            ->where('cost_entries.booked_on', '>=', $today->copy()->startOfMonth()->subMonths(23))
+            ->where('cost_entries.booked_on', '<=', $today)
+            ->groupBy('month', 'cost_entries.category', 'vehicles.location_id')->orderBy('month')->toBase()->get()
+            ->map(fn ($r) => ['month' => $r->month, 'category' => $r->category, 'location_id' => $r->location_id, 'cents' => (int) $r->cents]);
+        $deadlines = Deadline::query()->join('vehicles', 'vehicles.id', '=', 'deadlines.vehicle_id')
+            ->selectRaw('deadlines.due_on, deadlines.type, vehicles.location_id, COUNT(*) as total')
+            ->where('deadlines.status', 'open')
+            ->whereDate('deadlines.due_on', '<=', $today->copy()->addWeeks(12))
+            ->groupBy('deadlines.due_on', 'deadlines.type', 'vehicles.location_id')->orderBy('deadlines.due_on')->toBase()->get()
+            ->map(fn ($r) => ['due_on' => substr($r->due_on, 0, 10), 'type' => $r->type, 'location_id' => $r->location_id, 'count' => (int) $r->total]);
+
+        // Insurance policies of a fleet renew on one day, which would hide everything else behind that date.
+        $next = Deadline::query()->where('status', 'open')
+            ->where(fn ($q) => $q->where('type', '!=', 'insurance')->orWhereDate('due_on', '<', $today))
+            ->orderBy('due_on')->orderBy('id')->toBase()->get(['vehicle_id', 'type', 'due_on'])->unique('vehicle_id')->values()
+            ->map(fn ($r) => ['vehicle_id' => $r->vehicle_id, 'type' => $r->type, 'due_on' => substr($r->due_on, 0, 10)]);
+
+        return response()->json(['data' => ['costs' => $costs, 'deadlines' => $deadlines, 'next' => $next]]);
+    }
 }

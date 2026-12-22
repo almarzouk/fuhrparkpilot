@@ -120,7 +120,7 @@ function ReportTable({ report, rows, summary }: { report: Report; rows: Row[]; s
 
   return (
     <>
-      <div className="flex flex-wrap gap-2 border-b border-line px-5 py-3">
+      <div className="flex flex-wrap gap-2 border-b border-line px-6 py-3.5">
         {Object.entries(summary).map(([k, v]) => (
           <Badge key={k} tone="brand">
             {t.has(`summary.${k}` as 'summary.ok') ? t(`summary.${k}` as 'summary.ok') : k}: {k.endsWith('_cents') ? c(v) : k === 'from' || k === 'to' ? d(v) : typeof v === 'number' ? n(v) : v}

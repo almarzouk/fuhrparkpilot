@@ -47,14 +47,14 @@ export function SearchBox({ value, onChange, label }: { value: string; onChange:
   }, [v, value, onChange]);
   return (
     <div className="relative w-full sm:w-72">
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
-      <Input type="search" value={v} onChange={(e) => setV(e.target.value)} placeholder={t('searchPlaceholder')} aria-label={label ?? t('search')} className="pl-9" />
+      <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-muted" aria-hidden />
+      <Input type="search" value={v} onChange={(e) => setV(e.target.value)} placeholder={t('searchPlaceholder')} aria-label={label ?? t('search')} className="pl-10" />
     </div>
   );
 }
 
 export function FilterBar({ children }: { children: ReactNode }) {
-  return <div className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3">{children}</div>;
+  return <div className="flex flex-wrap items-center gap-3 px-6 pt-5 pb-4">{children}</div>;
 }
 
 /** Card with a paginated table, including loading, error and empty states. */
@@ -118,11 +118,11 @@ export function QueryBlock<T>({ query, children, rows = 4 }: { query: UseQueryRe
 
 export function KV({ items }: { items: [ReactNode, ReactNode][] }) {
   return (
-    <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+    <dl className="grid gap-x-8 gap-y-4 text-[0.9375rem] sm:grid-cols-2">
       {items.map(([k, v], i) => (
         <div key={i}>
-          <dt className="text-muted">{k}</dt>
-          <dd className="mt-0.5 font-medium">{v ?? '–'}</dd>
+          <dt className="text-sm text-muted">{k}</dt>
+          <dd className="mt-0.5 font-semibold">{v ?? '–'}</dd>
         </div>
       ))}
     </dl>

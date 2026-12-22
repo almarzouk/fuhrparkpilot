@@ -4,7 +4,8 @@
   },
   "chrome": {
     "skipToContent": "Zum Inhalt springen",
-    "demoBanner": "Demo-Umgebung, keine echten Daten · Alle Personen, Fahrzeuge und Kennzeichen sind erfunden. Die Daten werden jede Nacht zurückgesetzt.",
+    "demoBanner": "Demo-Umgebung, keine echten Daten",
+    "demoBannerMore": "Alle Personen, Fahrzeuge und Kennzeichen sind erfunden. Die Daten werden jede Nacht zurückgesetzt.",
     "switchLanguage": "Sprache wechseln",
     "imprint": "Impressum",
     "privacy": "Datenschutz",
@@ -83,6 +84,13 @@
     "fahrer": "Fahrer/in",
     "pruefer": "Prüfer/Werkstatt",
     "controlling": "Controlling"
+  },
+  "roleHints": {
+    "admin": "Alles im Blick, mit Kosten",
+    "disponent": "Fahrzeuge, Fristen, Buchungen",
+    "fahrer": "Eigene Fahrten und Nachweise",
+    "pruefer": "UVV-Prüfungen und Werkstatt",
+    "controlling": "Kosten ohne Personaldaten"
   },
   "status": {
     "active": "Aktiv",
@@ -168,6 +176,10 @@
       "fuel": "Tankung",
       "inspection": "Prüfung",
       "correction": "Korrektur"
+    },
+    "usage": {
+      "assigned": "Dienstwagen",
+      "pool": "Poolfahrzeug"
     }
   },
   "nav": {
@@ -206,37 +218,101 @@
   },
   "home": {
     "eyebrow": "Fuhrparkmanagement für den Mittelstand",
-    "title": "Halterpflichten im Griff – vom Führerschein bis zur UVV",
-    "lead": "FuhrparkPilot verbindet Fahrzeuge, Fahrer, die gesetzlich gebotene Führerscheinkontrolle, Fristen, Poolbuchungen, Schäden und Kosten in einem System. Ohne gültige Kontrolle keine Übergabe – nachweisbar.",
+    "title": "Kein Schlüssel ohne gültigen Führerschein",
+    "lead": "FuhrparkPilot verbindet Fahrzeuge, Fahrer, Kontrollen, Fristen, Buchungen, Schäden und Kosten. Wer keine gültige Kontrolle hat, bekommt kein Fahrzeug, und das lässt sich nachweisen.",
     "features": {
-      "checks": [
-        "Führerscheinkontrolle",
-        "Turnus einstellbar, Nachweis ohne Kopie des Führerscheins, Erinnerung, Sperre und Eskalation."
-      ],
       "deadlines": [
         "Fristen & UVV",
         "HU, UVV, Inspektion, Reifen und Leasingende mit Kalender, iCal-Export und Prüfbericht als PDF."
       ],
-      "pool": [
-        "Poolbuchung",
-        "Doppelbuchungen technisch ausgeschlossen, Übergabeprotokoll mit km-Stand und Tankfüllung."
-      ],
       "damages": [
         "Schadenmanagement",
         "Meldung mit Fotos, klarer Statusablauf, Werkstattauftrag und Kostenbuchung."
-      ],
-      "costs": [
-        "Kosten & TCO",
-        "Tankkarten-Import, Kosten je Kilometer, Leasing-Prognose für Mehrkilometer."
       ],
       "privacy": [
         "Datenschutz eingebaut",
         "Rollen nach Need-to-know, Controlling sieht keine Führerscheindaten, automatische Löschfristen."
       ]
     },
-    "demoTitle": "Demo ausprobieren",
-    "demoLead": "Melden Sie sich mit einer Rolle an. Alle Demo-Konten sind schreibgeschützt; das Passwort lautet {password}.",
-    "tech": "Laravel 13 · Next.js 16 · MySQL 8.4 · Playwright"
+    "demoTitle": "Mit einem Klick hinein",
+    "demoLead": "Jede Rolle sieht ihren eigenen Teil des Fuhrparks. Ansehen geht überall, ändern nicht.",
+    "tech": "Laravel 13 · Next.js 16 · MySQL 8.4 · Playwright",
+    "demoPassword": "Demo-Passwort: {password}",
+    "lot": {
+      "label": "Beispiel: Fahrzeuge auf dem Hof und was das System über sie weiß",
+      "ok": "Alle Fristen in Ordnung",
+      "pool": "Ab 14:00 Uhr reserviert",
+      "hu": "HU seit 3 Tagen überfällig",
+      "uvv": "UVV-Prüfung bestanden",
+      "arriving": "Gerade zurückgegeben",
+      "class": "Nur mit Klasse C1",
+      "tyres": "Winterreifen am Montag",
+      "charging": "Lädt, 82 %",
+      "damage": "Kratzer an der Tür gemeldet",
+      "free": "Frei bis morgen",
+      "leasing": "Leasing endet in 60 Tagen",
+      "workshop": "Morgen in die Werkstatt"
+    },
+    "gate": {
+      "title": "Erst prüfen, dann fahren",
+      "text": "Vor jeder Übergabe prüft das System Fahrer und Fahrzeug zusammen. Wählen Sie beide aus und sehen Sie, ob die Schranke aufgeht.",
+      "driver": "Wer möchte fahren?",
+      "vehicle": "Womit?",
+      "drivers": {
+        "mara": "Klasse B, Kontrolle gültig",
+        "timo": "Klasse B, Kontrolle seit 12 Tagen überfällig",
+        "ilse": "Klassen B und C1, Kontrolle gültig"
+      },
+      "vehicles": {
+        "golf": [
+          "Kompaktwagen",
+          "Klasse B, alle Prüfungen gültig"
+        ],
+        "truck": [
+          "Lkw mit 7,49 t",
+          "Klasse C1, alle Prüfungen gültig"
+        ],
+        "van": [
+          "Transporter",
+          "Klasse B, UVV-Prüfung überfällig"
+        ]
+      },
+      "check": [
+        "Führerscheinkontrolle gültig",
+        "Führerscheinkontrolle überfällig"
+      ],
+      "class": [
+        "Führerscheinklasse passt",
+        "Führerscheinklasse reicht nicht"
+      ],
+      "uvv": [
+        "Fahrzeug ist geprüft",
+        "UVV-Prüfung überfällig"
+      ],
+      "open": "Übergabe frei. Gute Fahrt!",
+      "closed": "Keine Übergabe, die Schranke bleibt zu."
+    },
+    "pool": {
+      "title": "Welcher Wagen ist frei?",
+      "text": "Verschieben Sie die Abfahrt. Belegte Fahrzeuge fallen sofort heraus, doppelt gebucht wird nie.",
+      "result": "{from} bis {to}: {n, plural, =0 {kein Fahrzeug frei} one {# Fahrzeug frei} other {# Fahrzeuge frei}}",
+      "duration": "Dauer der Fahrt",
+      "hours": "{n} Stunden",
+      "start": "Abfahrt"
+    },
+    "costs": {
+      "title": "Was jeder Kilometer kostet",
+      "text": "Leasing, Werkstatt, Tanken, Versicherung und Reifen laufen auf ein Fahrzeug zusammen. Hier ein Jahr mit drei Beispielen.",
+      "pick": "Fahrzeug auswählen",
+      "perKm": "je Kilometer bei {km} km im Jahr",
+      "split": "Kosten nach Art",
+      "chart": "Kosten je Monat",
+      "cars": {
+        "e": "Elektro im Stadtverkehr",
+        "diesel": "Diesel im Außendienst",
+        "van": "Transporter auf Montage"
+      }
+    }
   },
   "login": {
     "title": "Anmelden",
@@ -246,28 +322,99 @@
     "submit": "Anmelden",
     "emailInvalid": "Bitte eine gültige E-Mail-Adresse eingeben.",
     "passwordRequired": "Bitte das Passwort eingeben.",
-    "demoTitle": "Demo-Zugänge",
-    "demoText": "Ein Klick meldet Sie mit der Rolle an. Passwort für alle: {password}",
-    "demoNote": "Demo-Konten können alles ansehen, aber nichts verändern."
+    "demoTitle": "Demo mit einem Klick",
+    "demoText": "Das Passwort für alle lautet {password}.",
+    "demoNote": "Sie können alles ansehen, aber nichts verändern."
   },
   "dashboard": {
     "title": "Übersicht",
-    "lead": "Stand der Halterpflichten und des Fuhrparks heute.",
-    "vehicles": "Fahrzeuge im Bestand",
-    "poolHint": "davon {pool} im Pool, {workshop} in der Werkstatt",
+    "lead": "Der ganze Fuhrpark auf einen Blick: Fristen, Kontrollen und Kosten.",
     "drivers": "Aktive Fahrer",
     "checksOverdue": "Kontrollen überfällig",
     "checksHint": "{due} in den nächsten 14 Tagen fällig, {escalated} eskaliert",
     "deadlinesOverdue": "Fristen überfällig",
     "deadlinesHint": "{n} in den nächsten 30 Tagen",
     "damagesOpen": "Offene Schäden",
-    "exchange": "Pflichtumtausch bald fällig",
-    "exchangeHint": "Führerscheine mit Umtauschfrist in 12 Monaten",
     "costsMonth": "Kosten im laufenden Monat",
-    "upcoming": "Nächste Fristen",
-    "costsChart": "Kosten der letzten 12 Monate",
-    "inspections": "Geplante UVV-Prüfungen",
-    "bookingsToday": "Poolbuchungen heute"
+    "refresh": "Jetzt aktualisieren",
+    "justNow": "Gerade aktualisiert",
+    "secondsAgo": "Vor {n} Sekunden aktualisiert",
+    "minutesAgo": "Vor {n} Minuten aktualisiert",
+    "range": "Zeitraum der Kosten",
+    "months": "{n} Monate",
+    "allPlaces": "Alle Standorte",
+    "inspectionsHint": "{n} UVV-Prüfungen geplant",
+    "asTable": "Als Tabelle",
+    "asChart": "Als Diagramm",
+    "month": "Monat",
+    "total": "Gesamt",
+    "lot": {
+      "title": "{n} Fahrzeuge auf dem Hof",
+      "lead": "Jeder Stellplatz ist ein Fahrzeug. Anklicken zeigt Fristen, Kosten und Fahrer.",
+      "paintBy": "Fahrzeuge einfärben nach",
+      "by": {
+        "due": "Fristen",
+        "use": "Nutzung",
+        "fuel": "Antrieb",
+        "cost": "Kosten"
+      },
+      "legend": "Legende und Filter",
+      "overdue": "Überfällig",
+      "week": "In 7 Tagen",
+      "month": "In 30 Tagen",
+      "later": "Später",
+      "pool": "Pool",
+      "assigned": "Dienstwagen",
+      "workshop": "In der Werkstatt",
+      "under": "unter {v}",
+      "over": "ab {v}",
+      "perYear": "{v} in 12 Monaten",
+      "count": "{n, plural, one {# Fahrzeug} other {# Fahrzeuge}}",
+      "leadDue": "Farbe nach der nächsten Frist. Die Versicherungen laufen gemeinsam ab und zählen hier erst, wenn sie überfällig sind.",
+      "noPlace": "Ohne Standort"
+    },
+    "sheet": {
+      "open": "Fahrzeugakte öffnen",
+      "deadlines": "Offene Fristen",
+      "noDeadlines": "Keine offenen Fristen.",
+      "costs": "Kosten der letzten 12 Monate",
+      "perKm": "{v} je km"
+    },
+    "groups": {
+      "leasing": "Leasing",
+      "repair": "Reparatur und Wartung",
+      "fuel": "Kraftstoff und Laden",
+      "insurance": "Versicherung und Steuer",
+      "tyres": "Reifen",
+      "other": "Sonstiges"
+    },
+    "costsTitle": "Kosten",
+    "costsNote": "Monat anklicken für die Buchungen, ziehen für einen Zeitraum.",
+    "vsYear": "{v} zum Vorjahr",
+    "resetSpan": "Zeitraum zurücksetzen",
+    "costsSplit": "Kosten nach Art",
+    "bookings": "{n} Buchungen, zusammen {v}",
+    "allBookings": "Alle Buchungen des Monats",
+    "largestFirst": "Größte Beträge zuerst",
+    "topTitle": "Teuerste Fahrzeuge",
+    "topNote": "Kosten der letzten 12 Monate",
+    "deadlinesTitle": "Fristen der nächsten 12 Wochen",
+    "deadlinesNote": "Woche anklicken, um die Fahrzeuge zu sehen.",
+    "weekHead": "Woche",
+    "week": "{from} bis {to}",
+    "late": "Vorher",
+    "dueCount": "{n, plural, one {# Frist} other {# Fristen}}",
+    "allDeadlines": "Zur Fristenliste",
+    "ready": "Fahrer mit gültiger Kontrolle",
+    "readyNote": "{ok} von {all} Fahrern dürfen fahren.",
+    "todo": {
+      "title": "Was ansteht",
+      "checks": "Kontrollen in 14 Tagen",
+      "exchange": "Pflichtumtausch bald fällig",
+      "inspections": "Geplante UVV-Prüfungen",
+      "damages": "Offene Schäden",
+      "bookings": "Poolbuchungen heute"
+    }
   },
   "vehicles": {
     "title": "Fahrzeuge",
@@ -438,7 +585,10 @@
       "scheduled": "Geplant",
       "done": "Durchgeführt"
     },
-    "completed": "Prüfung gespeichert"
+    "completed": "Prüfung gespeichert",
+    "nextJobs": "{n, plural, one {# Prüfung geplant} other {# Prüfungen geplant}}",
+    "late": "{n, plural, one {seit # Tag überfällig} other {seit # Tagen überfällig}}",
+    "inDays": "{n, plural, =0 {heute} one {morgen} other {in # Tagen}}"
   },
   "instructions": {
     "title": "Fahrerunterweisungen",
@@ -622,7 +772,10 @@
     "noBookings": "Keine anstehenden Buchungen.",
     "instructions": "Offene Unterweisungen",
     "reportDamage": "Schaden melden",
-    "bookCar": "Poolfahrzeug buchen"
+    "bookCar": "Poolfahrzeug buchen",
+    "may": "Sie dürfen fahren",
+    "mayNot": "Gerade gesperrt",
+    "deadlines": "Termine für mein Fahrzeug"
   },
   "profile": {
     "title": "Profil",

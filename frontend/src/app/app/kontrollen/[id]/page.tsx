@@ -44,7 +44,7 @@ export default function CheckDetail() {
             {c.status === 'open' ? (
               <PerformForm check={c} />
             ) : (
-              <Card className="p-5">
+              <Card className="p-6">
                 <KV
                   items={[
                     [t('performedAt'), fmt.dateTime(c.performed_at, locale)],
@@ -63,7 +63,7 @@ export default function CheckDetail() {
               {c.licence_on_file && (
                 <Card>
                   <CardHeader title={t('onFile')} />
-                  <div className="p-5">
+                  <div className="px-6 pt-2 pb-6">
                     <KV
                       items={[
                         [td('documentType'), c.licence_on_file.document_type === 'card' ? td('card') : td('paper')],
@@ -78,7 +78,7 @@ export default function CheckDetail() {
               {c.events && c.events.length > 0 && (
                 <Card>
                   <CardHeader title={t('timeline')} />
-                  <div className="p-5">
+                  <div className="px-6 pt-2 pb-6">
                     <Timeline events={c.events.map((e, i) => ({ key: i, label: t.has(`events.${e.type}` as 'events.created') ? t(`events.${e.type}` as 'events.created') : e.type, at: e.at, actor: e.actor }))} />
                   </div>
                 </Card>
@@ -112,7 +112,7 @@ function PerformForm({ check }: { check: LicenceCheck }) {
 
   if (check.self_check) {
     return (
-      <Card className="h-fit p-5">
+      <Card className="h-fit p-6">
         <Alert tone="warning">{t('selfCheck')}</Alert>
       </Card>
     );
@@ -122,7 +122,7 @@ function PerformForm({ check }: { check: LicenceCheck }) {
     <Card className="h-fit">
       <CardHeader title={t('perform')} />
       <form
-        className="space-y-5 p-5"
+        className="space-y-5 p-6"
         onSubmit={(e) => {
           e.preventDefault();
           save.mutate();

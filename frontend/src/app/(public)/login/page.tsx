@@ -7,9 +7,10 @@ import { useTranslations } from 'next-intl';
 import { Suspense, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { Car } from '@/components/car';
 import { DEMO } from '@/components/chrome';
 import { DemoLogins } from '@/components/demo-logins';
-import { Alert, Button, Card, Field, Input, useProblemMessage } from '@/components/ui';
+import { Alert, Button, Field, Input, useProblemMessage } from '@/components/ui';
 import { api, ensureCsrf } from '@/lib/api';
 import { DEMO_PASSWORD } from '@/lib/demo';
 import { homeFor } from '@/lib/session';
@@ -59,22 +60,36 @@ function LoginForm() {
 export default function LoginPage() {
   const t = useTranslations('login');
   return (
-    <div className="mx-auto grid max-w-5xl gap-8 px-4 py-14 md:grid-cols-2">
-      <Card className="p-8">
-        <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
-        <p className="mt-1 mb-6 text-sm text-muted">{t('lead')}</p>
-        <Suspense>
-          <LoginForm />
-        </Suspense>
-      </Card>
-      {DEMO && (
-        <div>
-          <h2 className="text-lg font-semibold">{t('demoTitle')}</h2>
-          <p className="mt-1 mb-4 text-sm text-muted">{t('demoText', { password: DEMO_PASSWORD })}</p>
-          <DemoLogins compact />
-          <p className="mt-4 text-xs text-muted">{t('demoNote')}</p>
+    <div className="grid lg:min-h-[calc(100vh-6.375rem)] lg:grid-cols-[1fr_1.1fr]">
+      <div className="grid place-items-center px-5 py-12 sm:py-16">
+        <div className="w-full max-w-md">
+          <h1 className="text-4xl font-extrabold tracking-[-0.025em] sm:text-5xl">{t('title')}</h1>
+          <p className="mt-2 mb-8 text-lg text-muted">{t('lead')}</p>
+          <Suspense>
+            <LoginForm />
+          </Suspense>
         </div>
-      )}
+      </div>
+      <div className="on-asphalt asphalt relative flex flex-col justify-between overflow-hidden text-white">
+        {DEMO ? (
+          <div className="relative z-10 px-5 pt-12 sm:px-12 sm:pt-16">
+            <h2 className="text-2xl font-extrabold tracking-tight">{t('demoTitle')}</h2>
+            <p className="mt-1.5 mb-5 max-w-[56ch] text-chalk">
+              {t('demoText', { password: DEMO_PASSWORD })} {t('demoNote')}
+            </p>
+            <DemoLogins />
+          </div>
+        ) : (
+          <span />
+        )}
+        <div className="mt-12 flex justify-center" aria-hidden>
+          {(['#eef2f4', '#2cc0f5', null, '#ffc533', '#eef2f4', '#8d99a5'] as const).map((color, i) => (
+            <span key={i} className="grid aspect-[106/190] w-32 shrink-0 place-items-center border-s-4 border-white/85 pt-3 last:border-e-4">
+              {color && <Car type={i % 3 === 1 ? 'transporter' : 'pkw'} color={color} className="w-[76%] rotate-180" />}
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
