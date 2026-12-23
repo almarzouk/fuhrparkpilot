@@ -22,8 +22,11 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: [
     {
-      command: "php artisan serve --host=127.0.0.1 --port=8860",
-      cwd: "../api",
+      // PHP's own server instead of `artisan serve`: since Laravel 13.49 that one leaves its workers
+      // running when it is stopped, and Playwright then waits for them forever.
+      command: "php -S 127.0.0.1:8860 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php",
+      cwd: "../api/public",
+      stderr: "ignore", // it logs every request there
       url: "http://localhost:8860/api/health",
       reuseExistingServer: !CI,
       timeout: 60_000,
